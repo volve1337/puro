@@ -14,12 +14,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withContext
 import re.muwmix.yuma.constants.SplashOverlayEnabledKey
 import re.muwmix.yuma.ui.component.splash.SplashRevealDurationMs
-import re.muwmix.yuma.utils.dataStore
 import re.muwmix.yuma.utils.rememberPreference
 
 data class AppSplashState(
@@ -43,9 +39,8 @@ fun rememberAppSplashState(
 ): AppSplashState {
     val splashEnabled by rememberPreference(SplashOverlayEnabledKey, defaultValue = true)
     LaunchedEffect(Unit) {
-        withContext(Dispatchers.IO) {
-            activity.dataStore.data.first()
-        }
+        // Do not hold the Android splash on a DataStore read. The onboarding
+        // state already gates the content until its own flow has emitted.
         onReadyChange(true)
     }
     var coldSplash by remember(isReady) { mutableStateOf(splashEnabled) }

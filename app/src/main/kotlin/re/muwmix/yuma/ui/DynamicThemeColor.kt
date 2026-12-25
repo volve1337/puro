@@ -22,6 +22,7 @@ import coil3.request.allowHardware
 import coil3.toBitmap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
 import re.muwmix.yuma.playback.PlayerConnection
@@ -110,6 +111,9 @@ fun rememberDynamicThemeColor(
             useSystemDynamicColor = resolved.useSystemDynamicColor
             return@LaunchedEffect
         }
+        // Let the first frame mount before starting artwork decoding. Dynamic
+        // colors remain enabled, but never compete with cold-start rendering.
+        delay(250L)
         playerConnection.service.currentMediaMetadata.collectLatest { song ->
             if (song != null) {
                 val thumbnailUrl = song.thumbnailUrl?.trim()?.takeIf(String::isNotBlank)
