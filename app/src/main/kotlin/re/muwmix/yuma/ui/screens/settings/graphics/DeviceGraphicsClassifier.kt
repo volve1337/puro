@@ -95,12 +95,13 @@ class DeviceGraphicsClassifier @Inject constructor(
      */
     suspend fun applyPuroTuningDefaultsIfNeeded() {
         dataStore.edit { preferences ->
-            if (preferences[PuroTuningAppliedKey] == true) return@edit
+            if (preferences[PuroTuningAppliedKey] == true) {
+                preferences[DynamicThemeKey] = true
+                return@edit
+            }
             preferences[PuroTuningAppliedKey] = true
 
-            if (preferences[DynamicThemeKey] == null || preferences[DynamicThemeKey] == true) {
-                preferences[DynamicThemeKey] = false
-            }
+            preferences[DynamicThemeKey] = true
             if (preferences[CustomThemeColorKey] == null || preferences[CustomThemeColorKey] == "default") {
                 preferences[CustomThemeColorKey] = PuroBrandThemeHex
             }

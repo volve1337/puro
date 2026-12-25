@@ -1393,7 +1393,7 @@
     <string name="lyrics_share_style_frosted_dark">프로스테드 다크</string>
     <string name="local_songs_scan_included_folders_desc">지정한 특정 폴더 경로 아래에 있는 음원 파일들만 스캔합니다.</string>
     <string name="android_auto_sort_option_format">%1$s - %2$s</string>
-    <string name="about_position_zion_huang">InnerTune 원작 개발자 · Metrolist, Yuma 및 기타 포크 버전의 핵심 토대 구축</string>
+    <string name="about_position_zion_huang">InnerTune 원작 개발자 · Metrolist 및 기타 포크 버전의 핵심 토대 구축</string>
     <string name="aod_customize_subtitle">모양, 레이아웃, 컨트롤 및 앰비언트 스타일 설정</string>
     <string name="aod_shape_circle">원형</string>
     <string name="aod_customize_visibility">표시 설정</string>

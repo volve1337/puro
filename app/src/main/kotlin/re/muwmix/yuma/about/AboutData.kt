@@ -17,7 +17,11 @@ import re.muwmix.yuma.about.AboutTranslationContributorCollection
 import re.muwmix.yuma.currentBuildHash
 
 internal const val MaxDisplayedContributors = 20
-internal const val ContributorsReadMoreUrl = "https://github.com/MuwMx/YumaPlayer/graphs/contributors"
+private val PuroRepositoryUrl =
+    BuildConfig.GITHUB_REPOSITORY.trim().trim('/').takeIf {
+        it.matches(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"))
+    }?.let { "https://github.com/$it" } ?: "https://github.com/OWNER/puro"
+internal val ContributorsReadMoreUrl = "$PuroRepositoryUrl/graphs/contributors"
 
 internal fun buildAboutUiModel(
     contributorsState: AboutContributorsUiState,
@@ -35,13 +39,13 @@ internal fun buildAboutUiModel(
             id = "telegram",
             iconResId = R.drawable.ic_telegram,
             labelResId = R.string.about_content_desc_telegram,
-            url = "https://t.me/yumaplayer",
+            url = PuroRepositoryUrl,
         ),
         AboutLinkUiModel(
             id = "github",
             iconResId = R.drawable.ic_github,
             labelResId = R.string.about_content_desc_github,
-            url = "https://github.com/MuwMx/YumaPlayer",
+            url = PuroRepositoryUrl,
         ),
         AboutLinkUiModel(
             id = "donate",

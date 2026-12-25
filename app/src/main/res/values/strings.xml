@@ -2027,8 +2027,8 @@
     <string name="spotify_login_code_label">Verification code</string>
     <string name="spotify_login_code_confirm">Confirm code</string>
     <string name="spotify_login_continue_google">Continue with Google</string>
-    <string name="spotify_login_continue_facebook">Continue with Facebook</string>
-    <string name="spotify_login_facebook_legacy_note">Opens Spotify’s official login page. Facebook login only works for Spotify accounts that already had Facebook linked.</string>
+    <string name="spotify_login_continue_facebook">Continue in Spotify</string>
+    <string name="spotify_login_facebook_legacy_note">Facebook login is handled by Spotify’s official page. It only works for legacy accounts that already had Facebook linked; newer accounts should use email/password.</string>
     <string name="anonymous_usage_statistics">Anonymous usage statistics</string>
     <string name="anonymous_usage_statistics_desc">Share one random install ID, app version, platform, and last-seen time. No account or listening data is sent.</string>
     <string name="spotify_relogin_required">Session expired. Please sign in to Spotify again.</string>
@@ -2076,7 +2076,7 @@
     <string name="about_position_lead_dev">Certified Weeb</string>
     <string name="about_position_developers">Developer | Team</string>
     <string name="about_position_mo_agamy">Base Framework | Metrolist</string>
-    <string name="about_position_zion_huang">Creator of InnerTune · Foundation for Metrolist, Yuma, and other forks</string>
+    <string name="about_position_zion_huang">Creator of InnerTune · Foundation for Metrolist and other forks</string>
     <string name="about_content_desc_github">GitHub</string>
     <string name="about_content_desc_website">Website</string>
     <string name="about_content_desc_discord">Discord</string>
@@ -2096,7 +2096,7 @@
     <string name="monet_engine_active_toast">puro’s automatic Monet engine is in use</string>
     <string name="login_provider_youtube_browser">YouTube Browser</string>
     <string name="about_solana_label">Solana (SOL)</string>
-    <string name="about_license_notice">puro is a fork of YumaPlayer by MuwMix, based on ArchiveTune by Rukamori.\nSource code available under GPL-3.0.</string>
+    <string name="about_license_notice">puro is an open-source Android music player based on ArchiveTune and the work of its contributors.\nSource code available under GPL-3.0.</string>
     <string name="update_download_url_unavailable">Update download URL unavailable</string>
     <string name="import_preparing">Preparing import…</string>
     <string name="import_progress_status">Importing: %1$d/%2$d\nFailed: %3$d</string>

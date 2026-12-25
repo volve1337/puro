@@ -342,6 +342,7 @@ private fun SpotifyLoginFormContent(
                     onClick = {
                         autofillManager?.cancel()
                         focusManager.clearFocus()
+                        onDismiss()
                         uriHandler.openUri("https://accounts.spotify.com/en/login")
                     },
                     variant = YumaButtonVariant.Secondary,

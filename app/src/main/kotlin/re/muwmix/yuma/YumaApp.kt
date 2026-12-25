@@ -113,7 +113,8 @@ fun YumaApp(
 
     val menuState = remember { MenuState() }
 
-    val enableDynamicTheme by rememberPreference(DynamicThemeKey, defaultValue = false)
+    // Dynamic artwork colors are part of the puro experience and stay enabled.
+    val enableDynamicTheme = true
     val customThemeColorValue by rememberPreference(CustomThemeColorKey, defaultValue = PuroBrandThemeHex)
     val darkTheme by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.AUTO)
     val defaultDisableAnimations = remember(activity) { activity.applicationContext.isLowRamDevice() }

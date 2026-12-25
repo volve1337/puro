@@ -115,8 +115,9 @@ fun AppearanceThemeSection(
             SwitchPreference(
                 title = { Text(stringResource(R.string.enable_dynamic_theme)) },
                 icon = { Icon(painterResource(R.drawable.ic_palette), null, modifier = Modifier.size(24.dp)) },
-                checked = dynamicTheme,
-                onCheckedChange = onDynamicThemeChange,
+                checked = true,
+                onCheckedChange = {},
+                isEnabled = false,
             )
         }
 
