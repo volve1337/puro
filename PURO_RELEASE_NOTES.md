@@ -1,4 +1,4 @@
-# puro 1.3.1 — release notes
+# puro 1.3.2 — release notes
 
 **Android 8.0+ (`minSdk 26`) · arm64-v8a · GMS flavor · labels: `puro` · packages: `com.puro.player` (release), `com.puro.player.debug` (debug)**
 
@@ -25,7 +25,7 @@ This release is the first polished, GitHub-ready build of **puro**, a festive re
 - Added a **one-time migration** (`applyPuroTuningDefaultsIfNeeded`) on startup. It only moves settings that were still at the old untouched defaults (animated particle background, blur on, dynamic colour on, dot-matrix accents on, old default theme) to the new puro defaults, and **preserves any customisation** you made. A marker preference ensures it runs once. To see fresh-install defaults on an existing install, clear app data or use the Desktop Test Kit's "Reset app data (fresh defaults)" button.
 
 ### Release engineering
-- Application ID changed to `com.puro.player` (debug: `com.puro.player.debug`), label `puro`, version `1.3.1` (versionCode 11).
+- Application ID changed to `com.puro.player` (debug: `com.puro.player.debug`), label `puro`, version `1.3.2` (versionCode 12).
 - Built-in updater disabled (`UPDATER_AVAILABLE = false`) so this fork will not pull upstream APKs.
 - Upstream Telegram/canary CI workflows removed; replaced with a single self-contained GitHub Actions release workflow (`.github/workflows/release.yml`) that builds arm64 release + debug APKs and publishes a GitHub Release. Optional private signing keystore can be supplied via repository secrets (`RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`, `ALIAS`, `KEY_PASSWORD`); otherwise the release APK is signed with a debug/test certificate.
 - README and issue templates rewritten for puro; GPL-3.0 license and upstream credits retained.
@@ -34,16 +34,16 @@ This release is the first polished, GitHub-ready build of **puro**, a festive re
 
 | File | Description |
 | :--- | :--- |
-| `puro-1.3.1-arm64-release.apk` | Recommended. R8-minified, resource-shrunk arm64 release build (smaller and faster; no LeakCanary/Timber). |
-| `puro-1.3.1-arm64-debug.apk` | Debug-signed diagnostics build (larger, debuggable, slower). |
-| `puro-test-kit-1.3.1.exe` | Windows companion **Desktop Test Kit** — UI preview of the new splash/home, SHA-256 checks, and ADB device testing (install, launch, cold-start timing, gfxinfo, reset data). **Not** a Windows port of the player. |
+| `puro-1.3.2-arm64-release.apk` | Recommended. R8-minified, resource-shrunk arm64 release build (smaller and faster; no LeakCanary/Timber). |
+| `puro-1.3.2-arm64-debug.apk` | Debug-signed diagnostics build (larger, debuggable, slower). |
+| `puro-test-kit-1.3.2.exe` | Windows companion **Desktop Test Kit** — UI preview of the new splash/home, SHA-256 checks, and ADB device testing (install, launch, cold-start timing, gfxinfo, reset data). **Not** a Windows port of the player. |
 | `SHA256SUMS.txt` | SHA-256 checksums for the APKs. |
 
 ## Install / test notes
 
 - The release APK is signed with a **debug/test certificate**: it installs over USB or sideloading, but it is not Play Store publishable and cannot update an app installed from a different signing key. Uninstall older puro/YumaPlayer builds first if the signature differs.
 - No physical device or emulator was available while preparing this build, so runtime testing was not performed here: validation covered compiling both variants, inspecting the built APK manifest/resources, and checksum/signature verification. Test the **release** APK on a phone — the debug build is noticeably slower by design.
-- Windows test kit: place `puro-test-kit-1.3.1.exe` next to the `puro-apk` folder (or use "Browse APK folder...") and connect a phone with USB debugging enabled. If `adb` is not found, set `ANDROID_HOME` or add `platform-tools` to `PATH`.
+- Windows test kit: place `puro-test-kit-1.3.2.exe` next to the `puro-apk` folder (or use "Browse APK folder...") and connect a phone with USB debugging enabled. If `adb` is not found, set `ANDROID_HOME` or add `platform-tools` to `PATH`.
 
 ## Known limitations
 

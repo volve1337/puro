@@ -16,7 +16,7 @@
 
 **puro** is a rebranded, independently maintained fork of [YumaPlayer](https://github.com/MuwMx/YumaPlayer) by MuwMix (which itself builds on [ArchiveTune](https://github.com/rukamori/ArchiveTune)). It keeps the full playback engine, integrations, and GPL-3.0 freedoms of the original while shipping its own identity, look, and faster defaults.
 
-What is new in puro 1.3.1:
+What is new in puro 1.3.2:
 
 - **New brand identity** - holiday pixel-art puro wordmark and app icon with transparent background and cut-out P/O letter counters across splash, onboarding, About, and top bars.
 - **Crisp splash intro** - the transparent puro wordmark lands directly over the particle constellation (no cream card), then fades into the burst.
@@ -83,8 +83,8 @@ Requires **Android 8.0+ (`minSdk 26`)**.
 | **ABIs** | `universal`, `arm64`, `armeabi`, `x86`, `x86_64` |
 
 This release ships **`gms` + `mobile` + `arm64`** builds:
-- `puro-apk/puro-1.3.1-arm64-release.apk` — recommend for testing (smaller, R8-optimised)
-- `puro-apk/puro-1.3.1-arm64-debug.apk` — debug build with LeakCanary/Timber (larger, slower)
+- `puro-apk/puro-1.3.2-arm64-release.apk` — recommend for testing (smaller, R8-optimised)
+- `puro-apk/puro-1.3.2-arm64-debug.apk` — debug build with LeakCanary/Timber (larger, slower)
 
 The release APK is signed with a debug/test certificate so it installs directly on any device, but it is **not Play Store publishable** and will be re-signed with a private release keystore if the project later publishes to a store.
 
@@ -94,9 +94,9 @@ The release APK is signed with a debug/test certificate so it installs directly 
 
 Grab the latest APK from the **Releases** page of this repository once published:
 
-- `puro-1.3.1-arm64-release.apk` — recommended
-- `puro-1.3.1-arm64-debug.apk` — diagnostics
-- `puro-test-kit-1.3.1.exe` — Windows companion preview + ADB test kit (not a player; see below)
+- `puro-1.3.2-arm64-release.apk` — recommended
+- `puro-1.3.2-arm64-debug.apk` — diagnostics
+- `puro-test-kit-1.3.2.exe` — Windows companion preview + ADB test kit (not a player; see below)
 
 > **Windows `.exe` note:** puro's music player is an Android app. The Windows executable shipped alongside the APK is a lightweight **puro Desktop Test Kit** — a native WinForms companion that previews the new splash/home design, verifies APK SHA-256 hashes, and drives `adb` to install the APK, launch the app, cold-start-time it, dump `gfxinfo` frame stats, and reset app data. It is not a port of the Android player.
 
