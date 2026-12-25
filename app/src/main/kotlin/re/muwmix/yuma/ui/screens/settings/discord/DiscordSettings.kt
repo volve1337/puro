@@ -348,7 +348,7 @@ fun DiscordSettings(navController: NavController) {
     val (button2CustomUrl) =
         rememberPreference(
             key = DiscordActivityButton2CustomUrlKey,
-            defaultValue = "https://github.com/MuwMx/YumaPlayer",
+            defaultValue = "https://github.com/volve1337/puro",
         )
 
     val (activityType, onActivityTypeChange) =
@@ -971,7 +971,7 @@ fun RichPresence(
     button2Label: String = "Go to puro",
     button2Enabled: Boolean = true,
     button2UrlSource: String = "custom",
-    button2CustomUrl: String = "https://github.com/MuwMx/YumaPlayer",
+    button2CustomUrl: String = "https://github.com/volve1337/puro",
     isPlaying: Boolean = false,
     modifier: Modifier = Modifier,
 ) {

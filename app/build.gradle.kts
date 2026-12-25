@@ -33,7 +33,7 @@ val githubRepository =
     (
         localProperties.getProperty("GITHUB_REPOSITORY")
             ?: System.getenv("GITHUB_REPOSITORY")
-            ?: ""
+            ?: "volve1337/puro"
         ).trim()
 val telemetryUrl =
     (

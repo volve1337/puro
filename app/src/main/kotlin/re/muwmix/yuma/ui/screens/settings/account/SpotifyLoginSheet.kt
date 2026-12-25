@@ -25,6 +25,7 @@ import re.muwmix.yuma.ui.component.YumaButton
 import re.muwmix.yuma.ui.component.YumaButtonVariant
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import re.muwmix.yuma.ui.component.YumaTextField
 import androidx.compose.material3.Surface
@@ -43,7 +44,6 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalAutofillManager
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentType
@@ -52,6 +52,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.CircleShape
 import re.muwmix.yuma.R
 import re.muwmix.yuma.spotify.SpotifyAccountUiState
 import re.muwmix.yuma.spotify.SpotifyLoginStep
@@ -169,10 +170,10 @@ private fun SpotifyLoginFormContent(
 ) {
     val focusManager = LocalFocusManager.current
     val autofillManager = LocalAutofillManager.current
-    val uriHandler = LocalUriHandler.current
     var identifier by rememberSaveable { mutableStateOf("") }
     var otpCode by rememberSaveable { mutableStateOf("") }
     var showGoogleSignIn by rememberSaveable { mutableStateOf(false) }
+    var showFacebookSignIn by rememberSaveable { mutableStateOf(false) }
 
     val step = uiState.loginStep
     val isWorking = uiState.isLoggingIn
@@ -277,12 +278,6 @@ private fun SpotifyLoginFormContent(
             }
 
             SpotifyLoginStep.Credentials -> {
-                Text(
-                    text = stringResource(R.string.spotify_login_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-
                 YumaTextField(
                     value = identifier,
                     onValueChange = { identifier = it },
@@ -338,26 +333,28 @@ private fun SpotifyLoginFormContent(
                     Text(stringResource(R.string.spotify_login_continue_google))
                 }
 
-                YumaButton(
+                IconButton(
                     onClick = {
                         autofillManager?.cancel()
                         focusManager.clearFocus()
-                        onDismiss()
-                        uriHandler.openUri("https://accounts.spotify.com/en/login")
+                        showFacebookSignIn = true
                     },
-                    variant = YumaButtonVariant.Secondary,
                     enabled = !isWorking,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(SettingsDimensions.RadiusL),
+                    modifier =
+                        Modifier
+                            .size(48.dp)
+                            .align(Alignment.CenterHorizontally)
+                            .background(
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                shape = CircleShape,
+                            ),
                 ) {
-                    Text(stringResource(R.string.spotify_login_continue_facebook))
+                    Icon(
+                        painter = painterResource(R.drawable.facebook_icon),
+                        contentDescription = stringResource(R.string.spotify_login_facebook_content_description),
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
                 }
-
-                Text(
-                    text = stringResource(R.string.spotify_login_facebook_legacy_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -386,6 +383,14 @@ private fun SpotifyLoginFormContent(
                 },
                 onClose = {
                     showGoogleSignIn = false
+                },
+            )
+        }
+
+        if (showFacebookSignIn) {
+            SpotifyFacebookSignIn(
+                onClose = {
+                    showFacebookSignIn = false
                 },
             )
         }

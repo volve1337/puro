@@ -20,7 +20,7 @@ internal const val MaxDisplayedContributors = 20
 private val PuroRepositoryUrl =
     BuildConfig.GITHUB_REPOSITORY.trim().trim('/').takeIf {
         it.matches(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"))
-    }?.let { "https://github.com/$it" } ?: "https://github.com/OWNER/puro"
+    }?.let { "https://github.com/$it" } ?: "https://github.com/volve1337/puro"
 internal val ContributorsReadMoreUrl = "$PuroRepositoryUrl/graphs/contributors"
 
 internal fun buildAboutUiModel(

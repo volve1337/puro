@@ -2027,8 +2027,8 @@
     <string name="spotify_login_code_label">Verification code</string>
     <string name="spotify_login_code_confirm">Confirm code</string>
     <string name="spotify_login_continue_google">Continue with Google</string>
-    <string name="spotify_login_continue_facebook">Continue in Spotify</string>
-    <string name="spotify_login_facebook_legacy_note">Facebook login is handled by Spotify’s official page. It only works for legacy accounts that already had Facebook linked; newer accounts should use email/password.</string>
+    <string name="spotify_login_continue_facebook">Log in with Facebook</string>
+    <string name="spotify_login_facebook_content_description">Log in with Facebook</string>
     <string name="anonymous_usage_statistics">Anonymous usage statistics</string>
     <string name="anonymous_usage_statistics_desc">Share one random install ID, app version, platform, and last-seen time. No account or listening data is sent.</string>
     <string name="spotify_relogin_required">Session expired. Please sign in to Spotify again.</string>
