@@ -56,15 +56,15 @@ internal fun buildAboutUiModel(
     ),
     leadDeveloper = TeamMember(
         avatarUrl = "https://avatars.githubusercontent.com/u/138480557?v=4",
-        name = "MuwMix",
+        name = "Volve",
         positionResId = R.string.about_position_lead_dev,
-        profileUrl = "https://github.com/MuwMx",
+        profileUrl = "https://github.com/volve1337",
         links = AboutLinkCollection.of(
             AboutLinkUiModel(
                 id = "github",
                 iconResId = R.drawable.ic_github,
                 labelResId = R.string.about_content_desc_github,
-                url = "https://github.com/MuwMx",
+                url = "https://github.com/volve1337",
             ),
         ),
     ),

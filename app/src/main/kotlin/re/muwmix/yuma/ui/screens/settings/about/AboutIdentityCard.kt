@@ -197,7 +197,7 @@ internal fun AboutIdentityCard(
 
 @Composable
 internal fun SurfaceAppIcon(modifier: Modifier = Modifier) {
-    // Full-colour puro wordmark on a fully transparent background (no cream badge / ring).
+    // Volve's supplied angel mark is the permanent puro logo.
     Image(
         painter = painterResource(R.drawable.about_splash),
         contentDescription = stringResource(R.string.app_name),

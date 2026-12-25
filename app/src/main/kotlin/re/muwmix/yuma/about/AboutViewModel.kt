@@ -39,9 +39,9 @@ class AboutViewModel @Inject constructor(
     private var translationContributorsJob: Job? = null
     private var dependencyLicensesJob: Job? = null
 
-    private var contributorsState: AboutContributorsUiState = AboutContributorsUiState.Loading
+    private var contributorsState: AboutContributorsUiState = AboutContributorsUiState.Empty
     private var translationContributorsState: AboutTranslationContributorsUiState =
-        AboutTranslationContributorsUiState.Loading
+        AboutTranslationContributorsUiState.Empty
     private var dependencyLicensesState: AboutDependencyLicensesUiState = AboutDependencyLicensesUiState.Loading
 
     private var isOverflowMenuExpanded = false
@@ -49,7 +49,6 @@ class AboutViewModel @Inject constructor(
 
     init {
         updateState()
-        loadContributors()
     }
 
     fun showOverflowMenu() { isOverflowMenuExpanded = true; updateState() }

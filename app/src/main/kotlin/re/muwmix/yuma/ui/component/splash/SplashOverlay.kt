@@ -4,12 +4,6 @@
 
 package re.muwmix.yuma.ui.component.splash
 
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.Rect
-import android.graphics.RectF
 import android.provider.Settings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -44,21 +38,14 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
-import kotlin.math.min
-import kotlin.math.roundToInt
-import kotlin.random.Random
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import re.muwmix.yuma.LocalAnimationsDisabled
-import re.muwmix.yuma.R
 import re.muwmix.yuma.constants.SplashOverlayEnabledKey
 import re.muwmix.yuma.constants.SplashParticleTierCeilingKey
 import re.muwmix.yuma.constants.SplashParticleTierKey
-import re.muwmix.yuma.constants.SplashShapePreference
-import re.muwmix.yuma.constants.SplashShapePreferenceKey
-import re.muwmix.yuma.utils.isInternetAvailable
 import re.muwmix.yuma.utils.rememberEnumPreference
 import re.muwmix.yuma.utils.rememberPreference
 
@@ -68,43 +55,6 @@ private const val SplashUiRevealDelayMs: Long = 175L
 
 private val CrossAccentColor = Color(255, 120, 110)
 private val CrossCoreColor = Color(0xFFFFDEDB)
-
-private const val SplashLogoMaxWidthDp = 300f
-
-private val splashLogoPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG).apply {
-    isDither = true
-}
-private val splashSrcRect = Rect()
-private val splashDstRect = RectF()
-
-/**
- * Draws the crisp, transparent puro wordmark directly over the particle constellation while it
- * settles (no card, no cream tile), then fades with the burst. Uses the same frame-driven canvas
- * pass as the particles, so no extra layer or recomposition is added.
- */
-private fun drawSplashLogoCard(
-    canvas: Canvas,
-    bitmap: Bitmap,
-    widthPx: Float,
-    heightPx: Float,
-    density: Float,
-    alpha: Float,
-) {
-    val a = alpha.coerceIn(0f, 1f)
-    if (a <= 0.01f || widthPx <= 0f || heightPx <= 0f) return
-    val screenWidthDp = widthPx / density
-    val cx = widthPx * 0.5f
-    val cy = heightPx * 0.5f
-
-    val bmpAspect = bitmap.width.toFloat() / bitmap.height.coerceAtLeast(1).toFloat()
-    val logoW = min(widthPx * 0.78f, min(SplashLogoMaxWidthDp, screenWidthDp * 0.90f) * density)
-    val logoH = logoW / bmpAspect
-
-    splashSrcRect.set(0, 0, bitmap.width, bitmap.height)
-    splashDstRect.set(cx - logoW * 0.5f, cy - logoH * 0.5f, cx + logoW * 0.5f, cy + logoH * 0.5f)
-    splashLogoPaint.alpha = (255f * a).roundToInt().coerceIn(0, 255)
-    canvas.drawBitmap(bitmap, splashSrcRect, splashDstRect, splashLogoPaint)
-}
 
 /**
  * Non-consuming tap observer: triggers particle ripples without intercepting UI clicks.
@@ -284,30 +234,8 @@ fun SplashOverlay(
     val revealScope = rememberCoroutineScope()
 
     val context = LocalContext.current
-    val splashLogoBitmap = remember(context) {
-        runCatching { BitmapFactory.decodeResource(context.resources, R.drawable.about_splash) }.getOrNull()
-    }
-    val isOffline = remember { !isInternetAvailable(context) }
-    val splashShapePreference by rememberEnumPreference(
-        SplashShapePreferenceKey,
-        defaultValue = SplashShapePreference.LOGO,
-    )
-    val initialShape = remember(shapeOverride, isOffline, splashShapePreference) {
-        shapeOverride ?: if (isOffline) {
-            ParticleShape.CROSS
-        } else {
-            when (splashShapePreference) {
-                SplashShapePreference.LOGO -> ParticleShape.LOGO
-                SplashShapePreference.BOLT -> ParticleShape.BOLT
-                SplashShapePreference.RING -> ParticleShape.RING
-                SplashShapePreference.RANDOM -> when (Random.nextInt(3)) {
-                    0 -> ParticleShape.LOGO
-                    1 -> ParticleShape.BOLT
-                    else -> ParticleShape.RING
-                }
-            }
-        }
-    }
+    // Keep startup visually minimal: the constellation is always a circle.
+    val initialShape = ParticleShape.RING
 
     val isCrossShape = initialShape == ParticleShape.CROSS
     val effectiveAccentColor = if (isCrossShape) CrossAccentColor else resolvedAccentColor
@@ -462,18 +390,6 @@ fun SplashOverlay(
                         density = density,
                         drawFlashOverlay = onFlashAlpha == null,
                     )
-                    val introLogoAlpha = engine.introLogoAlpha
-                    val logoBitmap = splashLogoBitmap
-                    if (introLogoAlpha > 0.01f && logoBitmap != null && !logoBitmap.isRecycled) {
-                        drawSplashLogoCard(
-                            canvas = drawContext.canvas.nativeCanvas,
-                            bitmap = logoBitmap,
-                            widthPx = size.width.toFloat(),
-                            heightPx = size.height.toFloat(),
-                            density = density,
-                            alpha = introLogoAlpha,
-                        )
-                    }
                 },
         )
     }

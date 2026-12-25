@@ -1909,7 +1909,7 @@
     <string name="settings_po_token_subtitle">Playback verification</string>
     <string name="settings_storage_subtitle">Cache and downloads</string>
     <string name="settings_updates_subtitle">Update channel</string>
-    <string name="settings_about_subtitle">App info, licenses, and contributors</string>
+    <string name="settings_about_subtitle">App info and licenses</string>
     <string name="settings_account_subtitle">Account and sync</string>
     <string name="settings_manage_account">Manage account</string>
     <string name="settings_sign_in">Sign in</string>
@@ -2096,7 +2096,7 @@
     <string name="monet_engine_active_toast">puro’s automatic Monet engine is in use</string>
     <string name="login_provider_youtube_browser">YouTube Browser</string>
     <string name="about_solana_label">Solana (SOL)</string>
-    <string name="about_license_notice">puro is an open-source Android music player based on ArchiveTune and the work of its contributors.\nSource code available under GPL-3.0.</string>
+    <string name="about_license_notice">puro is an Android music player maintained by Volve.</string>
     <string name="update_download_url_unavailable">Update download URL unavailable</string>
     <string name="import_preparing">Preparing import…</string>
     <string name="import_progress_status">Importing: %1$d/%2$d\nFailed: %3$d</string>

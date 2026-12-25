@@ -64,12 +64,6 @@ internal fun AboutOverflowMenu(
             onDismissRequest = onDismissMenu,
         ) {
             YumaDropdownMenuItem(
-                text = stringResource(R.string.about_contributor_translation),
-                selected = false,
-                onClick = onOpenTranslationContributors,
-            )
-
-            YumaDropdownMenuItem(
                 text = stringResource(R.string.about_license),
                 selected = false,
                 onClick = onOpenDependencyLicenses,
@@ -140,17 +134,6 @@ internal fun AboutSuccessContent(
             }
         }
 
-        item(key = "contributors", contentType = "about_contributors") {
-            AboutContentContainer {
-                ContributorsSection(
-                    state = model.contributorsState,
-                    readMoreUrl = model.contributorsReadMoreUrl,
-                    onOpenProfile = onOpenUri,
-                    onRetry = onRetryContributors,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
     }
 }
 
