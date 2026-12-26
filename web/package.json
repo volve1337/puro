@@ -1,9 +1,0 @@
-{
-  "name": "puro-web-companion",
-  "private": true,
-  "version": "1.0.0",
-  "description": "puro download page and privacy-preserving anonymous install monitor",
-  "engines": {
-    "node": ">=20"
-  }
-}
